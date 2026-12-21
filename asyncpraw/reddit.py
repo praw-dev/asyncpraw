@@ -106,7 +106,7 @@ class Reddit:
         else:
             self._core = self._authorized_core
 
-    async def __aenter__(self):  # ruff:ignore[missing-return-type-special-method]
+    async def __aenter__(self):  # ruff:ignore[missing-return-annotation-for-special-method]
         """Handle the context manager open."""
         return self
 
