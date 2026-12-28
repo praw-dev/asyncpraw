@@ -91,6 +91,11 @@ class TestPermissionsString(UnitTest):
         assert permissions_string(known_permissions=set(), permissions=None) == "+all"
         assert permissions_string(known_permissions=self.PERMISSIONS, permissions=None) == "+all"
 
+    def test_permissions_string__prefixed_permissions(self):
+        assert permissions_string(known_permissions=self.PERMISSIONS, permissions=["+a", "-b"]) == "+a,-b"
+        assert permissions_string(known_permissions=self.PERMISSIONS, permissions=["+all"]) == "+all"
+        assert permissions_string(known_permissions=self.PERMISSIONS, permissions=["-all", "+c"]) == "-all,+c"
+
     def test_permissions_string__with_additional_permissions(self):
         assert permissions_string(known_permissions=set(), permissions=["d"]) == "-all,+d"
         assert permissions_string(known_permissions=self.PERMISSIONS, permissions=["d"]) == "-all,-a,-b,-c,+d"

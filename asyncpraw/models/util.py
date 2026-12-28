@@ -82,6 +82,8 @@ def permissions_string(*, known_permissions: set[str], permissions: list[str] | 
     """
     if permissions is None:
         to_set = ["+all"]
+    elif permissions and all(permission.startswith(("+", "-")) for permission in permissions):
+        to_set = permissions
     else:
         to_set = ["-all"]
         omitted = sorted(known_permissions - set(permissions))

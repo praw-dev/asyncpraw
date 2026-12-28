@@ -108,4 +108,5 @@
 - c0d3rman `@c0d3rman <https://github.com/c0d3rman>`
 - Joe Kerhin `@jkerhin <https://github.com/jkerhin>`_
 - Aaron Becker `@aaronjbecker <https://github.com/aaronjbecker>`_
+- baimocn `@baimocn <https://github.com/baimocn>`_
 - Add "Name <email (optional)> and github profile link" above this line.
