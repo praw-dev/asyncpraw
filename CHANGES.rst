@@ -8,6 +8,12 @@ asyncpraw follows `semantic versioning <https://semver.org/>`_.
  Unreleased
 ************
 
+**Fixed**
+
+- :func:`.permissions_string` now returns ``+``/``-`` prefixed permissions as-is, as
+  documented, instead of resetting all permissions and double-prefixing each entry
+  (e.g. ``["+mail", "-posts"]`` produced ``-all,...,++mail,+-posts``).
+
 ********************
  8.0.3 (2026/08/12)
 ********************
