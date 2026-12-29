@@ -1237,7 +1237,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, CreatedM
             thumbnail_media = cast("PostMedia | None", video.get("thumbnail"))
             if thumbnail_media is None:
                 # if we're uploading without a thumbnail, use the PRAW logo
-                logo_path = Path(__file__).absolute().parent.parent.parent.parent / "images" / "PRAW logo.png"  # ruff:ignore[blocking-path-method-in-async-function]
+                logo_path = Path(__file__).absolute().parent.parent.parent.parent / "images" / "PRAW logo.png"  # ruff:ignore[blocking-path-call-in-async-function]
                 thumbnail_media = PostMedia(str(logo_path))
             if selftext is not None:
                 data["text"] = selftext
